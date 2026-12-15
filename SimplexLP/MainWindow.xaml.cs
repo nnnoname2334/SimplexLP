@@ -1,18 +1,18 @@
-﻿using System;
-using System.IO;
+﻿using Microsoft.Win32;
+using System;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using Microsoft.Win32;
+using System.IO;
 
 namespace SimplexLP
 {
     public partial class MainWindow : Window
     {
-        private int curN, curM; // размеры текущей таблицы
-        private TextBox[] cBoxes; // коэффициенты целевой функции
-        private TextBox[,] aBoxes; // коэффициенты ограничений
-        private TextBox[] bBoxes; // правые части ограничений
+        private int curN, curM;            // размеры текущей таблицы
+        private TextBox[] cBoxes;          // коэффициенты целевой функции
+        private TextBox[,] aBoxes;         // коэффициенты ограничений
+        private TextBox[] bBoxes;          // правые части ограничений
 
         public MainWindow()
         {
@@ -126,11 +126,11 @@ namespace SimplexLP
         {
             int n, m;
             if (!int.TryParse(tbN.Text, out n) || !int.TryParse(tbM.Text, out m) ||
-            n < 1 || n > ProblemIO.MaxSize || m < 1 || m > ProblemIO.MaxSize)
+                n < 1 || n > ProblemIO.MaxSize || m < 1 || m > ProblemIO.MaxSize)
             {
                 MessageBox.Show("Число переменных и ограничений должно быть целым числом от 1 до " +
-                ProblemIO.MaxSize + ".", "Ошибка",
-                MessageBoxButton.OK, MessageBoxImage.Warning);
+                                ProblemIO.MaxSize + ".", "Ошибка",
+                                MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             BuildTable(n, m);
@@ -171,14 +171,14 @@ namespace SimplexLP
             try
             {
                 string[] lines = File.ReadAllLines(dlg.FileName, Encoding.UTF8);
-                Problem p = ProblemIO.Parse(lines); // данные проверяются до заполнения таблицы
+                Problem p = ProblemIO.Parse(lines);   // данные проверяются до заполнения таблицы
                 FillTable(p);
                 tbResult.Text = "";
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Не удалось загрузить файл.\n" + ex.Message,
-                "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                                "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -213,12 +213,12 @@ namespace SimplexLP
 
                 File.WriteAllText(dlg.FileName, text, Encoding.UTF8);
                 MessageBox.Show("Данные сохранены в файл:\n" + dlg.FileName, "Готово",
-                MessageBoxButton.OK, MessageBoxImage.Information);
+                                MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Не удалось сохранить файл.\n" + ex.Message,
-                "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                                "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
